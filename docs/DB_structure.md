@@ -7,20 +7,20 @@ Within this project, we use [PostgreSQL](https://www.postgresql.org/). To intera
 ```mermaid
 erDiagram
     device {
-        uuid device_id(PK)
+        integer device_id(PK)
         text device_name
     }
 
     sensor {
-        uuid device_id(PK,FK)
-        uuid sensor_id(PK)
+        integer device_id(PK,FK)
+        integer sensor_id(PK)
         text sensor_name
     }
 
     measurement {
-        uuid measurement_id(PK)
-        uuid device_id(FK)
-        uuid sensor_id(FK)
+        integer measurement_id(PK)
+        integer device_id(FK)
+        integer sensor_id(FK)
         timestamptz timestamp
         text measurement_type
         integer boot_counter
@@ -29,9 +29,9 @@ erDiagram
     }
 
     error {
-        uuid error_id(PK)
-        uuid device_id(FK)
-        uuid sensor_id(FK)
+        integer error_id(PK)
+        integer device_id(FK)
+        integer sensor_id(FK)
         timestamptz timestamp
         integer boot_counter
         integer message_counter
@@ -40,8 +40,9 @@ erDiagram
     }
 
     config {
-        uuid config_id(PK)
-        uuid sensor_id(FK)
+        integer config_id(PK)
+        integer device_id(FK)
+        integer sensor_id(FK)
         timestamptz timestamp
         int refresh_rate
 

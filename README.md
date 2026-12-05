@@ -6,7 +6,7 @@ An ESP equipped with an IMU (Inertial Measurement Unit) publishes acceleration a
 
 ## Team
 
-| Name | Rolle | Focus |
+| Name | Role | Focus |
 |---|---|---|
 | _Florian Kuhn_ | Product Owner + Developer | _Ingestion Service_ |
 | _Jan Krummenacher_ | Scrum Master + Developer | _MQTT-Broker_ |
@@ -152,9 +152,7 @@ docker exec -it mosquitto mosquitto_pub -h localhost -p 1883 -t "sensors/v1/esp3
 If every thing runs correct the sented message shoult pop up in the Terminal 1.
 
 ---
-## Getting Started
 
-_kommt noch..._
 
 ## Architecture 
 

@@ -70,7 +70,7 @@ flowchart TB
         config["Config<br/>[Component]<br/>Reads configuration"]
         subscriber["MQTT Subscriber<br/>[Component]<br/>Subscribes to MQTT topic & receives payloads"]
         handler["Event Handler<br/>[Component]<br/>Catches sensor errors & processes events"]
-        store["SqliteStore<br/>[Component]<br/>Persists measurements & logs"]
+        store["DatabaseStore<br/>[Component]<br/>Persists measurements & logs"]
     end
 
     

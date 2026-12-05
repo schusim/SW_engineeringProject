@@ -70,7 +70,7 @@ flowchart TB
         config["Config<br/>[Component]<br/>Reads configuration"]
         subscriber["MQTT Subscriber<br/>[Component]<br/>Subscribes to MQTT topic & receives payloads"]
         handler["Event Handler<br/>[Component]<br/>Catches sensor errors & processes events"]
-        store["SqliteStore<br/>[Component]<br/>Persists measurements & logs"]
+        store["DatabaseStore<br/>[Component]<br/>Persists measurements & logs"]
     end
 
     
@@ -113,8 +113,10 @@ flowchart TB
 The data is retrieved from the database upon a user's request. The data is then formatted for visualization and displayed to the user.
 
 ## Level 4 Code
-We'll add this once we've started programming.
-Zoom into one component. Only draw this level for the important parts, for example your storage interface.
+
+- Database Etnity Relationship can be found [here](DB_structure.md)
+- MQTT messages and topicscan be found [here](API/MQTT/MQTT_API-Specification.md)
+
 ## Dynamic view
 ```mermaid
 sequenceDiagram

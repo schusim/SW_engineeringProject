@@ -34,3 +34,4 @@ services:
 volumes:
   db_data:
   pgadmin_data:
+  esp32_data:

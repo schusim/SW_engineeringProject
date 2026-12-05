@@ -6,22 +6,19 @@ from device_simulator.settings import BOOT_COUNTER_PATH
 path = Path(__file__).parent / BOOT_COUNTER_PATH
 
 
-def boot_counter():
+def boot_counter(file_path=path):
 
-    # wenn datei da ist, sonst mach ein dict
+    #if data is here 
     try:
-        with open(path, "r") as f:
+        with open(file_path, "r") as f:
             data = json.load(f)
-    except FileNotFoundError:
+    except FileNotFoundError, json.JSONDecodeError:  #if file does not existor is retarded...  
         data = {"boot_counter": 0}
 
-    # zähl hoch
     data["boot_counter"] += 1
 
-    # überschreibe den wert im file und/oder kreiere es zugleich.
-    with open(path, "w") as f:
+    #update value in the file
+    with open(file_path, "w") as f:
         json.dump(data, f)
 
     return data["boot_counter"]
-
-

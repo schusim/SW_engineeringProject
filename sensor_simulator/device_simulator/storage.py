@@ -1,3 +1,5 @@
+'''add stuff to boot-resistant storage'''
+
 import json
 from pathlib import Path
 
@@ -12,7 +14,7 @@ def boot_counter(file_path=path):
     try:
         with open(file_path, "r") as f:
             data = json.load(f)
-    except FileNotFoundError, json.JSONDecodeError:  #if file does not existor is retarded...  
+    except (FileNotFoundError, json.JSONDecodeError):  #if file does not existor is broken apart  
         data = {"boot_counter": 0}
 
     data["boot_counter"] += 1

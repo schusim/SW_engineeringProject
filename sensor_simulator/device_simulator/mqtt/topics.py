@@ -1,1 +1,1 @@
-"""Build topic strings from device id, sensor type and sensor id."""
+"""Build topic strings from the device and sensortype etc."""

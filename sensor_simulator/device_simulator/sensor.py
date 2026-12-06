@@ -1,4 +1,4 @@
-"""sensor base class and imu implementeaiton"""
+"""sensor base class and imu class implementeaiton"""
 
 import math as np
 import random
@@ -36,7 +36,7 @@ class ImuSensor(Sensor):
             "z": round(9.81 + random.gauss(0, 0.1), 3),
         }
 
-        # TODO: match angular_velocity to a circular pattern. egal for now
+        # TODO: match angular_velocity to a circular pattern like acceleration does. egal for now
         angular_velocity = {
             "x": round(0.50 + random.gauss(0, 0.01), 3),
             "y": round(-0.20 + random.gauss(0, 0.01), 3),

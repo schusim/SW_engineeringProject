@@ -1,5 +1,5 @@
 """Tests message and timestamp format."""
-from device_simulator.messages import measurement_message_imu, timestamp
+from device_simulator.messages import measurement_message_imu, timestamp, ack_message_error,ack_message_success
 
 
 def test_timestamp_format():
@@ -13,7 +13,7 @@ def test_message_contains_given_values():
     msg = measurement_message_imu(
         "esp32-01", "imu-01", 3, "2026-12-06T10:00:00.000Z", 7, acc, gyro
     )
-
+    assert msg['unit'] == "m/s^2"
     assert msg["device_id"] == "esp32-01"
     assert msg["sensor_id"] == "imu-01"
     assert msg["boot_counter"] == 3
@@ -21,3 +21,16 @@ def test_message_contains_given_values():
     assert msg["timestamp"] == "2026-12-06T10:00:00.000Z"
     assert msg["value"] == acc
     assert msg["angular_velocity"] == gyro
+
+def test_acknowledge_message_success():
+    ack_success = ack_message_success("001",10)
+    assert ack_success['request_id'] == "001"
+    assert ack_success['publish_rate_hz'] == 10
+    assert len(ack_success['time_utc']) == 24
+
+def test_acknowledge_message_error():
+    ack_error = ack_message_error("004","im tired :( ")
+    assert ack_error['request_id'] == "004"
+    assert ack_error['status'] == "error"
+ 
+

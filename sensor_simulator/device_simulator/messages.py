@@ -24,3 +24,22 @@ def measurement_message_imu(device_id,sensor_id,boot_counter,timestamp,message_c
     }
     return message
 
+
+def ack_message_success(request_id,publish_rate_hz):
+    return {
+        "request_id": request_id,
+        "status": "ok",
+        "publish_rate_hz": publish_rate_hz,
+        "time_utc": timestamp()
+    }
+
+
+def ack_message_error(request_id,message):
+    return {
+        "request_id": request_id,
+        "status": "error",
+        "message": message
+    }
+
+
+# TODO: write sensor read error message... maybe later 

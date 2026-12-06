@@ -1,4 +1,4 @@
-"""Tests message and timestamp format."""
+"""thou shalt write tests - William Shakespeare"""
 
 from device_simulator.messages import (
     ack_message_error,

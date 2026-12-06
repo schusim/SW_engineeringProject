@@ -1,4 +1,6 @@
 """ thou shalt write tests - William Shakespeare """
+
+
 import json
 
 from device_simulator.storage import boot_counter

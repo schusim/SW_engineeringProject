@@ -1,7 +1,9 @@
-'''mqtt client concept derived from https://github.com/eclipse-paho/paho.mqtt.python/blob/master/examples/client_mqtt_clear_retain.py and simplified with claude because i had no f**** clue what to do'''
+"""mqtt client concept derived from https://github.com/eclipse-paho/paho.mqtt.python/blob/master/examples/client_mqtt_clear_retain.py and simplified with claude because i had no f**** clue what to do"""
 
 import json
+
 import paho.mqtt.client as mqtt
+
 from device_simulator.settings import DEVICE_ID, SENSOR_ID
 
 BASE_TOPIC = f"sensors/v1/{DEVICE_ID}/imu/{SENSOR_ID}/"
@@ -9,13 +11,16 @@ MEASUREMENT_TOPIC = BASE_TOPIC + "measurements"
 CONFIG_TOPIC = BASE_TOPIC + "config"
 ACK_TOPIC = BASE_TOPIC + "config/ack"
 
+
 class MqttClient:
     def __init__(self, host, port, on_config):
         self.host = host
         self.port = port
         self.on_config = on_config
 
-        self.client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=f"{DEVICE_ID}-sim")
+        self.client = mqtt.Client(
+            mqtt.CallbackAPIVersion.VERSION2, client_id=f"{DEVICE_ID}-sim"
+        )
         self.client.on_connect = self._on_connect
         self.client.on_message = self._on_message
 

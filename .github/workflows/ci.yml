@@ -31,11 +31,11 @@ jobs:
       - name: install deps
         run: pip install -r requirements-dev.txt
 
-      - name: ruff lint
-        run: ruff check --output-format=github .
-
       - name: ruff format
         run: ruff format .
+
+      - name: ruff lint
+        run: ruff check --output-format=github .
 
   typecheck:
     name: mypy

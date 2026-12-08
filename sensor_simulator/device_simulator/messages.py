@@ -1,11 +1,11 @@
 """Message envelope and timestamp formatting"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 
 # create timestamp
 def timestamp():
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     timestamp = str(now.isoformat(timespec="milliseconds") + "Z")
     timestamp = timestamp[:-7] + "Z"
     return timestamp

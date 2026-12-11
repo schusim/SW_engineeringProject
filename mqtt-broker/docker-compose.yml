@@ -12,6 +12,19 @@ services:
       - iot-net
     restart: unless-stopped
 
+  device-simulator:
+    build:
+      context: ..                             # ".." if this file is in mqtt-broker/
+      dockerfile: sensor_simulator/Dockerfile
+    environment:
+      MQTT_HOST: mosquitto                    # = name of your broker service
+    networks:
+      - iot-net
+    depends_on:
+      - mosquitto
+    restart: on-failure
+    stop_signal: SIGINT
+
 networks:
   iot-net:
     driver: bridge
